@@ -1,3 +1,5 @@
+import "./crypto-polyfill";
+
 import "../style/main.css";
 
 import { type Theme, getSystemTheme } from "./theme";
