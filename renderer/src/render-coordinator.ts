@@ -1,5 +1,6 @@
 import * as mathRenderer from "./math-renderer";
 import * as mermaidRenderer from "./mermaid-renderer";
+import * as plantumlRenderer from "./plantuml-renderer";
 import * as syntaxHighlighter from "./syntax-highlighter";
 import * as codeCopy from "./code-copy";
 
@@ -193,6 +194,7 @@ class RenderCoordinator {
           mathRenderer.renderMath(markdownBody);
           syntaxHighlighter.highlightCodeBlocks(markdownBody);
           await mermaidRenderer.renderDiagrams(markdownBody);
+          await plantumlRenderer.renderDiagrams(markdownBody);
           codeCopy.addCopyButtons(markdownBody);
           setupSpecialBlockListeners(markdownBody);
         }),

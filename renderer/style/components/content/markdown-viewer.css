@@ -31,5 +31,26 @@
       font-size: var(--font-size-base);
     }
 
+    /* PlantUML blocks render to an <img> pointing at the PlantUML server.
+       Present it as a centered diagram rather than a code block. */
+    pre.preprocessed-plantuml {
+      text-align: center;
+      background: transparent;
+      padding: 0;
+
+      .plantuml-diagram {
+        max-width: 100%;
+        height: auto;
+      }
+
+      .diagram-error {
+        text-align: left;
+        color: var(--error-color);
+        padding: 1rem;
+        border: 1px solid var(--error-color);
+        border-radius: var(--radius-sm);
+      }
+    }
+
   }
 }

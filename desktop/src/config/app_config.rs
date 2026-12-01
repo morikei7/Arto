@@ -154,6 +154,7 @@ mod tests {
             file_open: FileOpenBehavior::CurrentScreen,
             markdown: MarkdownConfig {
                 auto_link_urls: true,
+                ..Default::default()
             },
             directory: DirectoryConfig {
                 default_directory: Some(PathBuf::from("/home/user")),

@@ -118,11 +118,20 @@ pub fn App(
 
     // Initialize JavaScript main module (theme listeners, etc.)
     use_hook(|| {
+        // Expose runtime config (e.g. the PlantUML server URL) to the renderer.
+        // JSON-encoded so it is safely embedded in the eval string.
+        let plantuml_server = crate::config::CONFIG
+            .read()
+            .markdown
+            .plantuml_server
+            .clone();
+        let config_json = serde_json::json!({ "plantumlServer": plantuml_server }).to_string();
         spawn(async move {
             let _ = document::eval(&format!(
                 r#"
                 (async () => {{
                     try {{
+                        globalThis.__ARTO_CONFIG__ = {config_json};
                         const {{ init }} = await import("{MAIN_SCRIPT}");
                         init();
                     }} catch (error) {{

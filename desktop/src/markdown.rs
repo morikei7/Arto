@@ -58,6 +58,7 @@ fn run_pipeline(markdown: &str, base_path: &Path, auto_link_urls: bool) -> Pipel
     let parser = Parser::new_ext(&processed_markdown, options).into_offset_iter();
     let parser = extend_table_ranges(parser);
     let parser = process_code_blocks(parser, "mermaid");
+    let parser = process_code_blocks(parser, "plantuml");
     let parser = process_code_blocks(parser, "math");
     let parser = process_math_expressions(parser);
 
