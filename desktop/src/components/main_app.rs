@@ -3,7 +3,9 @@ use crate::state::Tab;
 use crate::window::settings;
 #[cfg(not(target_os = "windows"))]
 use dioxus::desktop::use_muda_event_handler;
-use dioxus::desktop::{window, WindowCloseBehaviour};
+use dioxus::desktop::window;
+#[cfg(not(target_os = "windows"))]
+use dioxus::desktop::WindowCloseBehaviour;
 use dioxus::prelude::*;
 use std::path::PathBuf;
 
@@ -24,8 +26,14 @@ use std::path::PathBuf;
 pub fn MainApp() -> Element {
     // Configure WindowCloseBehaviour::WindowHides for first window
     use_hook(|| {
-        tracing::debug!("Configuring main window with WindowHides behavior");
-        window().set_close_behavior(WindowCloseBehaviour::WindowHides);
+        // macOS convention: closing the last window hides the app (reopen from Dock).
+        // On Windows there is no Dock to restore a hidden window, so leave the default
+        // behavior (closing the last window exits the app), matching platform norms.
+        #[cfg(not(target_os = "windows"))]
+        {
+            tracing::debug!("Configuring main window with WindowHides behavior");
+            window().set_close_behavior(WindowCloseBehaviour::WindowHides);
+        }
 
         // Set chrome inset (window frame offset) - only first call takes effect
         let win = &window().window;
