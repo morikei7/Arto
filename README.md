@@ -1,3 +1,8 @@
+> [!NOTE]
+> **Unofficial Windows port (branch `windows-port`)** — this branch is morikei7's Windows port of Arto, based on v0.25.8 (June 2026). See [WINDOWS-PORT.md](WINDOWS-PORT.md) for what changed and how to build it. The "macOS Only" notice below was true for v0.25.8; upstream [arto-app/Arto](https://github.com/arto-app/Arto) has shipped official Windows builds since v0.31.0 — use those for the latest Arto.
+>
+> **非公式の Windows 移植版(`windows-port` ブランチ)** — Arto v0.25.8(2026年6月)を元にした morikei7 による Windows 移植です。変更内容とビルド方法は [WINDOWS-PORT.md](WINDOWS-PORT.md) を参照してください。下の「macOS Only」の注意書きは v0.25.8 当時のものです。本家 [arto-app/Arto](https://github.com/arto-app/Arto) は v0.31.0 から公式の Windows 版を配布しているので、最新版はそちらを使ってください。
+
 <p align="center">
   <img src="./extras/arto-header-readme.png" alt="Arto" />
 </p>
