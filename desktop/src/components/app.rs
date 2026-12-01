@@ -60,6 +60,9 @@ pub fn App(
     right_sidebar_zoom_level: f64,
     zoom_level: f64,
 ) -> Element {
+    // Apply the user's custom.css (live-reloaded)
+    crate::hooks::use_custom_css();
+
     // Initialize application state with the provided tab
     let mut state = use_context_provider(|| {
         let mut app_state = AppState::new(theme);

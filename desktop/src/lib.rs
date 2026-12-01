@@ -4,6 +4,7 @@ mod cache;
 pub mod cli;
 mod components;
 mod config;
+mod custom_css;
 mod drag;
 mod events;
 mod history;

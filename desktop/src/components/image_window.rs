@@ -66,6 +66,7 @@ pub fn ImageWindow(props: ImageWindowProps) -> Element {
 
     // Setup shared hooks
     use_window_close_handler();
+    crate::hooks::use_custom_css();
     use_zoom_sync(zoom_level);
     use_clipboard_image_handler();
     use_theme_dispatch(current_theme);
